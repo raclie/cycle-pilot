@@ -23,6 +23,9 @@ Step 8はEngine実装を設計書に合わせて変更しない。
 <mission_path>/cycles/NNNN/08-architecture-sync.md。
 Skillを正本へ還元・横展開した場合は、[横断Skill改善](../rules/skill-federation.md) に従い、出典・採用した固定版・配布先・GitHubで確認した反映と未観測の対象を区別する。送信済みを適用済みにせず、担当固有のContext・終了契約を共通元へ巻き戻さない。
 
+## STATEの畳み込み
+Mission STATEが300行を超えている場合は、最終STATE保存の前に [記録の衛生](../rules/memory-hygiene.md) の「STATEを現在地だけに畳む」を行い、計画と結果を08記録に残す。`期限:` を過ぎた行は同じ節の手順で確かめ直すか、BACKLOGの `[要判断]` へ回す。
+
 ## State
 最終STATE保存を始める直前に時刻を取得し、算定できる作業時間と不明部分を計測時点付きで08記録へ保存する。選定した成果、実際に使えるようになったこと、未達・根拠・検証・受渡しの不足と次の改善を対応付ける。時間は見積りの補助であり、長短による合否や作業追加・削減の条件にはしない。その後に最終STATEを保存・再取得し、STATE-lastを保つ。保存・再取得の追加時間と最終回答時の終了時刻は別記し、時刻更新だけのために保存を繰り返さない。
 完了後Active Mission STATEをlast_completed_step=8 / next_step=1 / cycle_status=completedへ。

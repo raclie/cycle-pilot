@@ -8,7 +8,7 @@ description: AIとの作業を、分析・選定・指示・実行・評価・�
 ## Purpose
 任意のMissionへ8段サイクルを適用するGlobal Engine Skill。
 
-**この版の範囲**: 8工程が作るのは、設計・草案・引継ぎの文書までで、実装や実環境への反映は含みません。引継ぎの文書を作るのは、作業の続きを会話の再開機能ではなく保存した記録（成果物とSTATE）で引き継ぐためです。本来の設計はスケジュールで稼働する自律運転で、この版はその部品を手動で試せる形に絞ったものです。詳しくはREADME.mdを参照してください。
+**この版の範囲**: 8工程が作るのは、設計・草案・引継ぎの文書までで、実装や実環境への反映は含みません。引継ぎの文書を作るのは、作業の続きを会話の再開機能ではなく保存した記録（成果物とSTATE）で引き継ぐためです。本来の設計はスケジュールで稼働する自律運転で、公開版では利用者が1周ずつ開始します。詳しくはREADME.mdを参照してください。
 
 業務基準のあるWorkspaceではrules/quality-standards.mdを適用する。取得元・adapterはWorkspaceが指定し、Globalは個別事業の業務知識を持たない。
 
@@ -46,10 +46,12 @@ circuit_status=openならEmergency Step 7。
 - 技術用語の英語併記は許容するが、説明本文を不必要に英語化しない。
 - 既存の過去成果物を言語統一だけの目的で一括書換えしない。新規作成時と内容更新時から適用する。
 - Action Promptは、特別な出力言語要件がない限り、この日本語正本ルールを実行成果物へ継承する。
-日本語を含む成果物の保存前には `rules/japanese-editorial.md` を適用する。記事だけでなく、分析・Prompt・評価・STATE等の中間成果物も対象とし。
+日本語を含む成果物の保存前には `rules/japanese-editorial.md` を適用する。記事だけでなく、分析・Prompt・評価・STATE等の中間成果物も対象とする。
 
 ## Required rules
 実行元・担当の判定では [Mission論理ownerとセッション非依存の書込み境界](rules/session-independent-ownership.md) を必読。会話IDは監査履歴であり単独の認証・停止条件ではない。実行経路、Mission、writer競合・scope・Stage・権限の証拠は維持する。実hostのルーティング実装は別検証。
+
+記録（STATE・BACKLOG・観測・決まり）を書くときは [記録の衛生](rules/memory-hygiene.md) に従う。新しく書く前に既存を探し、期限のある記述に期限を書き、STATEは現在地だけに保つ。
 
 GitHub正本、保存再取得、Action原則1件（まとまった成果単位）、cycle-delivery、事実/推論分離、秘密情報禁止、retry-policy、Step5=WHAT / 6=HOW / 7=SYSTEM / 8=DOCUMENTATION。
 
@@ -57,7 +59,7 @@ GitHub正本、保存再取得、Action原則1件（まとまった成果単位�
 
 ## 横断Harnessの共通運用
 全Missionで[実行証拠・自律性・採用効果](rules/harness-evidence-and-effects.md)を適用する。既存8Step内で Step1のFresh/Contrast/Synthesize、Step4の保存前反証・実参照、Step5 WHAT→6 HOW→7 SYSTEM→8 DOCUMENTATIONの異なる再評価、業務待ちと正式STOPの切分けを行う。Step0/9、形式ACK、新しい必須出力ファイルは追加しない。
-**使ったと報告する基準**：共通正本の保存、各repoへの配布、本人の実読、本人の実作業、独立QA、本番・効果は別証拠。旧結論の繰返しやSkill文書の増加を実成果へ換算しない。効果未測定でも安全な共通手順を採用できるが、誤停止・負担増なら縮小する。
+**使ったと報告する基準**：共通正本の保存、各repoへの配布、本人の実読、本人の実作業、独立QA、本番・効果は別証拠。旧結論の繰返しやSkill文書の増加を実成果へ換算しない。効果未測定の新手法は試行した担当の範囲に留める。共有正本への昇格には下記の「Improvement scope」の条件を適用し、誤停止や負担増があれば縮小する。
 **Host非実装**：多重writerに対する原子的claim/lease/fencing、真正なTool実行証明、外部Harness連携は現時点でこのSkillだけでは強制されない。1ファイルCASやテストモデルをHost実装済みと呼ばず、正式owner/実行環境での小規模実証を別工程とする。Mission固有の安全STOP・書込み権限・Automation停止を維持する。
 ## Step routing
 1 analyze / 2 select Action / 3 prompt / 4 execute / 5 evaluate / 6 improve / 7 observe / 8 sync。

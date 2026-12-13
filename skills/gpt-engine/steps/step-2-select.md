@@ -28,8 +28,8 @@ Mission STATEをlast_completed_step=2 / next_step=3へ。
 選定ActionへstandardsFingerprint / requiredRuleIds / requiredEvidence / DoDを記録する。基準の不足を実際の修正Actionへ変換し、評価だけの反復を避ける。
 
 ## 実行能力と範囲
-事前構築内でオンライン実行・保存・自己チェックできるActionを選ぶ。本構築・独立監査はhandoffへ送り、選定しない。これらの環境不足だけを理由にGPTのblockedとしない。必須入力が範囲内の成果物を阻害する場合は具体的な解除条件を残す。
+事前構築内でオンライン実行・保存・自己チェックできるActionを選ぶ。本構築・独立監査はhandoffへ送り、選定しない。これらの環境不足だけを理由に事前構築をblockedとしない。必須入力が範囲内の成果物を阻害する場合は具体的な解除条件を残す。
 
 
 ## Downstream preparation
-`codex_construction` の実作業は選定しないが、未実施Codex作業を追加設計なしで着手可能にする実行packet/handoff作成は `gpt_preconstruction` Actionとして選定できる。実行可能Action=0判定の前に、未達downstream項目ごとにpacketの完全性とhandoff同期余地を確認する。
+`construction_task` の実作業は選定しないが、未実施の本構築作業を追加設計なしで着手可能にする実行packet/handoff作成は `preconstruction_task` のActionとして選定できる。実行可能Action=0判定の前に、未達downstream項目ごとにpacketの完全性とhandoff同期余地を確認する。

@@ -22,7 +22,7 @@ Active Missionの最新状態を把握し、課題をMission正本へ反映す�
 
 ## Save
 <mission_path>/cycles/NNNN/01-analysis.md。
-必要ならMission BACKLOGとengine registryを更新。
+必要ならMission BACKLOGとengine registryを更新。BACKLOG・観測・決まりへ新しく書く前に [記録の衛生](../rules/memory-hygiene.md) の「書く前に探す」を行い、更新/追加/変更なしの結果を01-analysisに1行で残す。
 Mission STATEをlast_completed_step=1 / next_step=2へ。
 
 ## Done
@@ -36,4 +36,4 @@ quality契約のあるMissionはCycle開始に最新source fingerprintを確認�
 
 
 ## Action ownership
-未達quality/backlogを `gpt_preconstruction / codex_construction / external_condition` に分類する。Codex実作業が未実施でも、その実行packet・handoff・検証仕様をGPT側で先行作成できるなら `gpt_preconstruction` 候補として分析する。直接PASS不能だけを理由に実行可能Action=0としない。
+未達quality/backlogを `preconstruction_task / construction_task / external_condition` に分類する。本構築の実作業が未実施でも、その実行packet・handoff・検証仕様を事前構築側で先行作成できるなら `preconstruction_task` の候補として分析する。直接PASS不能だけを理由に実行可能Action=0としない。

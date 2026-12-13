@@ -27,7 +27,7 @@
 - 新しい改善手法のGlobal Skillへの昇格は、`skill-federation.md` の定める**実使用した8工程Cycle最低3周＋業務上の有意性確認＋正式採否**を満たした場合のみ。試行中も誤STOP/誤GO、重複作業、確認回数、時間/tokenや他担当の負担を確認し、悪化する場合は縮小・撤回する。Global Skillへのルール採用と、各担当への配布・実読・効果は別の証拠とする。
 
 ## 5. Host強制は未実装として扱う
-- ChatGPT別会話/別Automationは同一Missionの別writerになり得る。GitHub Contentsの1ファイルCASは工程全体の原子的排他ではない。
+- 別の会話や別Automationの実行は、同一Missionの別writerになり得る。GitHub Contentsの1ファイルCASは工程全体の原子的排他ではない。
 - 認証済みrun identity、原子的なclaim/lease、fencing epoch、同一opIdと内容一致、真正なtool実行traceはHost/Connector側で設計・実装・反例試験が必要。文章や診断JSをコピーしても強制機能は導入済みにならない。
 - 外部のHarness製品は出典・ライセンス・host適合性・必要性・費用を確認して最小採用。全面置換や特定製品への依存を条件にしない。
 

@@ -13,6 +13,8 @@ GitHubへの永続化はStep完了条件の一部。安全機構を回避・弱�
 
 存在不明のままcreate/updateを選ばない。既存ファイルへcreate、存在しないファイルへupdateをしない。
 
+行を指定して読んだ場合や応答に省略がある場合は、全文を取得できたか確認する。抜粋で全文を置き換えると、最新SHAが一致しても抜粋にない部分を消してしまう。全文を更新する場合は、読取を許された同じ版の全体に必要な差分だけを適用する。全文を取得できなければ、対象箇所だけを安全に変更できる経路を使うか、その更新を保留する。保存後は意図した変更と、残すはずの前後の記録を照合する。
+
 ## Standard write sequence
 1. Action Artifact / cycle outputを1 logical fileずつ保存。
 2. 各重要Artifactをread-backし、Prompt/DoDを確認。
@@ -77,7 +79,7 @@ write拒否・競合・想定外SHA・STATE不整合が起きた場合、自分�
 
 - target / parent state / shared registryのlatest SHAを再取得し、直前に自分がreadしたSHAから変化しているか確認する。
 - 変化している場合、自分の直前write成功による変化か、別の並行writerによる先行更新かを、取得できるcommit SHA・対象path・保存済み内容・時系列で区別する。
-- 同一repoで別Mission、別Automation、Codex、別ChatGPT実行、ユーザー操作等の並行writerが存在し得ることを仮説に含める。ただし実行主体を証拠なく断定しない。
+- 同一repoで別Mission、別Automation、別のAIや別の会話の実行、ユーザー操作等の並行writerが存在し得ることを仮説に含める。ただし実行主体を証拠なく断定しない。
 - 409がなくても、write前後でlatest SHAや関連shared stateが変化していればconcurrency evidenceとして記録する。逆にSHA変化がなければ「他AIが書いた」と推測しない。
 - shared registryでは他Missionの追加を必ず保持し、latest値からmissing append/updateだけ再計算する。
 - 同じ時間帯に自然発生した別pathの成功writeがあれば、repo全体・認証全体の障害か、target/write固有かを切り分ける材料にする。診断専用writeは作らない。

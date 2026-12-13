@@ -10,7 +10,7 @@ Actionは利用可能なオンライン経路で入力取得・成果物保存�
 ## 課題設定
 
 起票済みTicketのID・目的・受入条件・許可範囲を入口にする。Mission内BACKLOGのIDを外部Ticket IDとして扱わない。
-既存のTicket未紐付けMissionはbindingをunresolvedとして保持し、Codexが既存Ticketを照合して正規に紐付けるまで実装を始めない。
+既存のTicket未紐付けMissionはbindingをunresolvedとして保持し、本構築担当が既存Ticketを照合して正規に紐付けるまで実装を始めない。
 Ticket未紐付けの既存草案は引継ぎ準備を完了できるが、実装着手可能・受領済みとは宣言しない。
 
 ## 本構築・監査へ送るもの
@@ -51,25 +51,25 @@ handoffのreadyは引継ぎ情報の準備完了。担当への配送・受領�
 
 ## Action ownership と先行準備
 
-未達項目は「今のChatGPT経路で直接PASSにできるか」だけでblocked判定しない。Step 1/2と終了判定では、未達ごとに次のownershipを分類する。
+未達項目は「今の事前構築の経路で直接PASSにできるか」だけでblocked判定しない。Step 1/2と終了判定では、未達ごとに次のownershipを分類する。
 
-- `gpt_preconstruction`: オンライン調査、設計、草案、根拠整理、自己チェック、実行仕様、検証計画、handoff更新など、cycle-pilotがGitHub正本へ先行保存できる作業。
-- `codex_construction`: 正規Ticket/claim/write_scope/worktree、local repository、CLI/CI、実装、画像配置、正規review packet取得、機械check等、Codexの本構築環境で実行する作業。
-- `external_condition`: ユーザー/第三者の入力、権限、外部承認、未提供credential、利用不能な外部サービス等、GPTにもCodexにも現在解消できない条件。
+- `preconstruction_task`: オンライン調査、設計、草案、根拠整理、自己チェック、実行仕様、検証計画、handoff更新など、cycle-pilotがGitHub正本へ先行保存できる作業。
+- `construction_task`: 正規Ticket/claim/write_scope/worktree、local repository、CLI/CI、実装、画像配置、正規review packet取得、機械check等、本構築担当の環境で実行する作業。
+- `external_condition`: ユーザー/第三者の入力、権限、外部承認、未提供credential、利用不能な外部サービス等、事前構築担当にも本構築担当にも現在解消できない条件。
 
-`codex_construction` の実作業そのものはGPT Actionへ選定しない。ただし、その作業についてCodexが追加設計なしで着手できる実行packet（目的、入力、正規経路、手順、期待成果物、検証、失敗時分岐、禁止代替、完了条件）を作成・更新できるなら、それは別の `gpt_preconstruction` Actionとして扱う。
+`construction_task` の実作業そのものは事前構築のActionへ選定しない。ただし、その作業について本構築担当が追加設計なしで着手できる実行packet（目的、入力、正規経路、手順、期待成果物、検証、失敗時分岐、禁止代替、完了条件）を作成・更新できるなら、それは別の `preconstruction_task` のActionとして扱う。
 
-quality ruleが本構築依存でFAIL/PENDINGでも、事前構築では無理にPASSへ変えない。代わりにowner、未実施理由、Codex実行packet、戻り証拠、再評価条件へ追跡できる状態を作る。
+quality ruleが本構築依存でFAIL/PENDINGでも、事前構築では無理にPASSへ変えない。代わりにowner、未実施理由、本構築担当向けの実行packet、戻り証拠、再評価条件へ追跡できる状態を作る。
 
 ## blocked と handoff-ready の分離
 
-`RUNNER_BLOCKED` は「GPTがそのruleを直接PASSにできない」ことを意味しない。
+`RUNNER_BLOCKED` は「事前構築担当がそのruleを直接PASSにできない」ことを意味しない。
 
 事前構築をblockedにできるのは、次をすべて確認した場合に限る。
 1. 未達項目を上記3 ownershipへ分類済み。
-2. 実行可能な `gpt_preconstruction` Actionが0件。
-3. `codex_construction` 項目について、必要な実行packet/handoff準備も完了済み、またはその準備自体が外部条件で不能。
-4. handoffをreadyへ進めるためにGPT側で作成・同期できる成果物が0件。
+2. 実行可能な `preconstruction_task` のActionが0件。
+3. `construction_task` の項目について、必要な実行packet/handoff準備も完了済み、またはその準備自体が外部条件で不能。
+4. handoffをreadyへ進めるために事前構築担当が作成・同期できる成果物が0件。
 5. 残る停止理由が真の `external_condition` または既に完全packet化したdownstream実行待ちだけ。
 
-Codex作業が未実施であること自体はblocked理由にしない。GPT側準備が完了した場合は、Mission契約が許せばpreconstruction completed / handoff readyとして終了し、Codex作業は未実施のdownstreamとして保持する。
+本構築の作業が未実施であること自体はblocked理由にしない。事前構築側の準備が完了した場合は、Mission契約が許せばpreconstruction completed / handoff readyとして終了し、本構築の作業は未実施のdownstreamとして保持する。
