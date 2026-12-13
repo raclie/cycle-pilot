@@ -1,5 +1,7 @@
 # Step 6: Improve Engine
 
+[還元欄のひな形](../../../templates/06-know-how-return.md) は `06-engine-review.md` の一部として使います。
+
 ## Goal
 HOWをレビューし、改善を適切なSkill Scopeへ反映する。Step 6自身も対象。段数・順序・責務境界はStep 7へ。
 

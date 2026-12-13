@@ -1,4 +1,5 @@
 ## 還元
+<!-- 対象の周の 06-engine-review.md の「還元」欄に使います。 -->
 <!-- rules/know-how-return.md。項目を1つ以上、無ければ「なし: 理由」。節は省略しない。 -->
 <!-- 他Mission: その学びが他のMissionにも効くか(はい/いいえ)。「はい」ならGlobal Skillへの還元の証拠(PR#・commit・OBS-ID)を同じ行に書く。書かないと完了にしない。自Mission内に置いて終わらせない。 -->
 - 事象:  / 真因:  / 次回の手順:  / 置き先:  / 証拠:  / 対応:  / 他Mission:

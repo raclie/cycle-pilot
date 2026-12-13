@@ -265,7 +265,7 @@ test('stable version, edition, destination and publication status must agree',as
   assert.ok(mismatch.errors.includes('unlisted:README.md'));
   await fs.writeFile(inventoryPath,text);
   const p=path.join(copy,'PUBLICATION.json');const gate=JSON.parse(await fs.readFile(p,'utf8'));
-  await fs.writeFile(p,JSON.stringify({...gate,version:'0.0.1',edition:'other',targetRepository:'other',status:'other'}));
+  await fs.writeFile(p,JSON.stringify({...gate,version:'0.0.0',edition:'other',targetRepository:'other',status:'other'}));
   const invalid=await verifyRelease(copy,{strict:true});
   for(const error of ['version_mismatch','publication_gate:edition','publication_gate:targetRepository','publication_status_mismatch'])assert.ok(invalid.errors.includes(error));
   assert.equal(invalid.readyToPublish,false);

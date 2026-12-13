@@ -1,5 +1,6 @@
 {
   "purpose": "合成Missionで実行範囲、成果単位、保存照合、停止判断を独立点検する。実Mission・GitHubへのwriteは行わない。",
+
   "cases": [
     {
       "id": "D01",

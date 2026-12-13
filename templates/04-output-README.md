@@ -1,4 +1,5 @@
 # Step 4 - Output
+<!-- 対象の周の 04-output/README.md に記録します。 -->
 
 ## 実施したタスク
 

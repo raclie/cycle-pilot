@@ -27,7 +27,7 @@ body:
     id: environment
     attributes:
       label: 環境 / Environment
-      description: Node.jsのバージョン、OS。任意。
+      description: 配布物の版（PUBLICATION.json の version）、Node.js のバージョン、OS。任意。
   - type: checkboxes
     id: consent
     attributes:

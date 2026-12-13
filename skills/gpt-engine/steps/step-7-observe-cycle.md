@@ -1,5 +1,7 @@
 # Step 7: Observe Cycle
 
+観測の扱いは [観測の規則](../rules/cycle-observation-policy.md) を参照してください。
+
 ## Goal
 Engineのサイクル構造問題をMission横断で観測・蓄積する。直接変更しない。
 

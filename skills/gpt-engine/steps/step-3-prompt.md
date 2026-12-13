@@ -1,5 +1,7 @@
 # Step 3: Prompt
 
+[指示文のひな形](../../../templates/03-prompt.md) を使う場合も、保存先は対象の周の `03-prompt.md` です。
+
 quality契約のあるMissionは選定ActionのstandardsFingerprint / requiredRuleIds / requiredEvidence / DoDをPromptへ継承する。全文基準を毎回複写せず、対象ruleと根拠pathを必要量だけ読む。
 
 requiredRule本文に特定の実行手順・command・取得件数・探索順・禁止代替が明記されている場合、rule IDだけでなく、そのActionのPASS判定に必要な具体手順をPromptの手順/検証へ明示的に継承する。一般化した要約で具体要件を弱めない。現在の実行環境でその手順を実行できない場合は、代替を勝手にPASS相当へ置換せず、実行不能条件とstatus維持方針をPromptに書く。

@@ -1,5 +1,7 @@
 # Cycle Observation Policy
 
+[Step 7 の手順](../steps/step-7-observe-cycle.md) と [観測の記録先](../../../cycle-observations/registry.md) を併せて参照してください。
+
 ## Principle
 Step 7は自己改造工程ではなく、構造改善の観測・計測・昇格工程。
 

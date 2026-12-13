@@ -5,7 +5,7 @@
 - 配布物の手順に従うと、意図しない書き込みや公開が起きる。
 
 ## 報告の方法
-**公開のIssueには書かないでください。** GitHubの「Report a vulnerability」（このrepositoryのSecurityタブ）から、非公開で報告してください。
+**公開のIssueには書かないでください。** GitHubの [Report a vulnerability](https://github.com/raclie/cycle-pilot/security/advisories/new)（このrepositoryのSecurityタブ）から、非公開で報告してください。
 
 「Report a vulnerability」のボタンが表示されないときは、Issueフォームの「内容」欄に「security contact」とだけ書いて、Issueを立ててください（フォームの同意のチェックは必要です）。別の連絡方法を案内します。認証情報そのものは、絶対に書かないでください。
 

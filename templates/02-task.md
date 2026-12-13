@@ -1,4 +1,5 @@
 # Step 2 - Task Selection
+<!-- 対象の周の 02-action.md に記録します。 -->
 
 ## 対象課題
 

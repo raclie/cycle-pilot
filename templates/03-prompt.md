@@ -1,4 +1,5 @@
 # Step 3 - Execution Prompt
+<!-- 対象の周の 03-prompt.md に記録します。 -->
 
 以下をStep 4で実行するPROMPTの正本とする。
 

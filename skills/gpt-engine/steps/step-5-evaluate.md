@@ -1,5 +1,7 @@
 # Step 5: Evaluate
 
+[評価のひな形](../../../templates/05-evaluation.md) を使う場合も、保存先は対象の周の `05-evaluation.md` です。
+
 ## Goal
 Mission課題→Action→PROMPT→Artifactの一貫性とDoDを評価する。Engine改善はStep 6へ送る。
 

@@ -1,5 +1,7 @@
 # Cycle Transition
 
+1回の依頼でどこまで進めるかは [1周の実行とAction粒度](cycle-delivery.md) を参照してください。
+
 ## Normal
 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 次cycleの1。
 

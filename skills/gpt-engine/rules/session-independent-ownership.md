@@ -1,5 +1,7 @@
 # Missionを主体とするowner・実行元・書込み境界
 
+作業先を分ける手順は [担当別の保存先](../../session-repository/SKILL.md) を参照してください。
+
 ## 目的と優先関係
 ChatGPT等の**会話IDは実行経路の履歴**であり、永続的なwriterの本人認証でもMission所有者でもない。新しい会話・Automation実行先に移った**ことだけ**では通常の安全な作業を停止させない。SESSION_OWNER.json.ownerSessionId と会話IDの文字列一致は、実行可否の単独判定に使わない。
 
