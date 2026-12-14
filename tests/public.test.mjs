@@ -271,3 +271,77 @@ test('stable version, edition, destination and publication status must agree',as
   assert.equal(invalid.readyToPublish,false);
  }finally{await fs.rm(temp,{recursive:true,force:true});}
 });
+
+const readGuide=name=>fs.readFile(path.join(root,name),'utf8');
+test('quickstart commands initialize the documented Mission and leave it awaiting definition',async()=>{
+ const cwd=await fs.mkdtemp(path.join(os.tmpdir(),'cycle-guide-'));
+ const {NODE_TEST_CONTEXT,...env}=process.env;
+ try{
+  const target='workspaces/Example/missions/FirstMission';
+  const commands=['npm test',...['init-example','check-resume'].map(name=>'node scripts/'+name+'.mjs --target '+target)];
+  for(const name of ['docs/quickstart.md','README.en.md']){
+   const guide=await readGuide(name);
+   assert.deepEqual(guide.split('```sh\n')[1].split('\n```')[0].split('\n'),commands);
+  }
+  const run=name=>JSON.parse(execFileSync(process.execPath,[path.join(root,'scripts',name+'.mjs'),'--target',target],{cwd,env,encoding:'utf8'}));
+  assert.equal(run('init-example').files.length,6);
+  assert.deepEqual(run('check-resume'),{exitCode:0,current_cycle:'0001',last_completed_step:0,next_step:1,mode:'not_started',awaiting_definition:true});
+  assert.ok((await readGuide('ACTIVE_CONTEXT.md')).includes(target));
+  const mission=await fs.readFile(path.join(cwd,target,'MISSION.md'),'utf8');
+  const sample=(await readGuide('docs/quickstart.md')).split('```text\n')[1].split('\n```')[0];
+  for(const header of ['## Purpose','## 成功条件','## 許可範囲'])assert.ok(mission.includes(header)&&sample.includes(header));
+ }finally{await fs.rm(cwd,{recursive:true,force:true});}
+});
+
+test('handoff exercise detects an early table but a missing prior output still needs manual review',()=>resumeFixture(async({file,dir,check})=>{
+ const guide=await readGuide('examples/handoff.md');
+ const state=guide.split('```text\n')[1].split('\n```')[0]+'\n';
+ const table=guide.split('\n').filter(line=>line.startsWith('|')).join('\n');
+ assert.match(table,/\| B \| 20分 \| 未記載 \| メモB \|/);
+ const out=path.join(dir,'cycles','0001','04-output');
+ await fs.mkdir(out,{recursive:true});await fs.writeFile(file,state);
+ assert.equal(check(0).next_step,4);
+ const artifact=path.join(out,'table.md');
+ await fs.writeFile(artifact,table);
+ assert.deepEqual(check(1).evidence,{cycle:'0001',step:4,issue:'saved_step'});
+ const note=path.join(out,'README.md');
+ const explanation=guide.split('\n> ')[1].split('\n')[0];
+ assert.ok(explanation.includes('table.md'));await fs.writeFile(note,explanation);
+ assert.equal(await fs.readFile(artifact,'utf8'),table);
+ assert.equal(await fs.readFile(note,'utf8'),explanation);
+ await fs.writeFile(file,state.replace('last_completed_step: 3','last_completed_step: 4').replace('next_step: 4','next_step: 5'));
+ assert.equal(check(0).next_step,5);
+ // Only the temporary copy is removed. Step 4 is outside the forward scan.
+ await fs.unlink(artifact);
+ assert.equal(check(0).next_step,5);
+ assert.match(await readGuide('docs/verification.md'),/終了コード0でも、直前の成果物/);
+}));
+
+test('all 32 scenario IDs have one rubric row and one recorded answer; scoring is separate',async()=>{
+ const inputs=[];
+ for(const name of await fs.readdir(path.join(root,'skills/gpt-engine/evals'))){
+  if(name.endsWith('.json'))inputs.push(...JSON.parse(await readGuide('skills/gpt-engine/evals/'+name)).cases.map(c=>c.id));
+ }
+ assert.equal(inputs.length,32);assert.equal(new Set(inputs).size,32);
+ const rubric=await readGuide('docs/evaluation.md'),answers=await readGuide('docs/evaluation-run.md');
+ const ids=(text,pattern)=>Array.from(text.matchAll(pattern),m=>m[1]).sort();
+ assert.deepEqual(ids(rubric,/^\| ([DTF]\d\d) \| [^|\n]+ \| [^|\n]+ \|$/gm),inputs.sort());
+ assert.deepEqual(ids(answers,/^- ([DTF]\d\d)\s+[^\n]+$/gm),inputs);
+});
+
+test('entry points identify both skills, eight steps and an embedded static handoff diagram',async()=>{
+ const home=await readGuide('README.md');
+ for(const name of ['gpt-engine','session-repository']){
+  const entry='skills/'+name+'/SKILL.md';
+  assert.ok(home.includes(']('+entry+')'));
+  const skill=await readGuide(entry);
+  assert.ok(skill.startsWith('---\nname: '+name+'\ndescription: '));
+ }
+ const steps=await fs.readdir(path.join(root,'skills/gpt-engine/steps'));
+ assert.deepEqual(steps.map(n=>n.match(/^step-(\d)-.+\.md$/)?.[1]).sort(),['1','2','3','4','5','6','7','8']);
+ const image='docs/figures/resume.svg';
+ assert.ok(home.includes(']('+image+')'));
+ const svg=await readGuide(image);
+ assert.match(svg,/<title[^>]*>[^<]+<\/title>/);assert.match(svg,/<desc[^>]*>[^<]+<\/desc>/);
+ assert.doesNotMatch(svg,/<(?:script|foreignObject|image|use)\b|\bhref\s*=|\bon\w+\s*=|url\s*\(|@import/i);
+});

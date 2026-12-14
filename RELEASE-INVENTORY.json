@@ -36,8 +36,8 @@
     },
     {
       "path": "AGENTS.md",
-      "bytes": 2959,
-      "sha256": "f6ad60dcf607e735ee13d47c0279cf3bb58d889e4c890d4d8c98941059510f16"
+      "bytes": 3829,
+      "sha256": "5f082d0611202b8d6bcc7fe825e9ae9834a8794c1219b48392a722b051193549"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -51,8 +51,8 @@
     },
     {
       "path": "docs/architecture/diagrams.md",
-      "bytes": 926,
-      "sha256": "3b7b1dcd62e12e2b9cfb45ef7b4c2e471559394e4782798324e9527e46423990"
+      "bytes": 2276,
+      "sha256": "8f41a892eb860ab29100aa8a0bf1f4b13bf89cc3f1c93f13d33afe1600b1f903"
     },
     {
       "path": "docs/architecture/README.md",
@@ -65,9 +65,54 @@
       "sha256": "ed048990721056b69bdc45b8b0e52272f412fcb6d0c89e2231abbbfd1facd82d"
     },
     {
+      "path": "docs/evaluation-run.md",
+      "bytes": 8821,
+      "sha256": "78a8461da34037f51d9eb668faf259add5d125e0cc98fb24f0dcedb84755e867"
+    },
+    {
+      "path": "docs/evaluation.md",
+      "bytes": 7552,
+      "sha256": "fa443c2cf74faca54690e2d0c9aa8b7ea412d33d984693986964633b78dab55e"
+    },
+    {
+      "path": "docs/figures/resume.svg",
+      "bytes": 3266,
+      "sha256": "c9a2802cad84b44af483135a6b5b3dc5eb7724f6be49b09f1142b3c1ed16f975"
+    },
+    {
+      "path": "docs/glossary.md",
+      "bytes": 2948,
+      "sha256": "c69a3cba31fb8b53c20bd73584c7e243312935c2da9013a162848471fa0e38d0"
+    },
+    {
+      "path": "docs/quickstart.md",
+      "bytes": 7834,
+      "sha256": "dd0a2cb873636298055cdcf0ce40931ef7b05f52f8d9926b3bb8d2281c999c84"
+    },
+    {
+      "path": "docs/resume.md",
+      "bytes": 5547,
+      "sha256": "e6a9e7a51ef351c9f74a82d18f3da4406e484c6f5aea0f43f82658725fb040df"
+    },
+    {
+      "path": "docs/verification.md",
+      "bytes": 5798,
+      "sha256": "abc8bd1681c7734c383307fd186ce2b20961669f06972e55dde7d3deb9debaf7"
+    },
+    {
+      "path": "examples/handoff.md",
+      "bytes": 3840,
+      "sha256": "c863413a7fe73f5376681bedbcd7c2cf66d0781b10923c70bf154cbc59d06ec8"
+    },
+    {
       "path": "examples/manual-cycle.md",
-      "bytes": 3652,
-      "sha256": "95b0e196dca974f94268953650c48086ce4a91b42f72abe5f966cc981c96efdf"
+      "bytes": 5162,
+      "sha256": "447a6a02b76aa30e1eb75a68fd495fa7334e6b18ea319f0c75b63b6b63a5722e"
+    },
+    {
+      "path": "examples/requests.md",
+      "bytes": 3183,
+      "sha256": "68fd96f1c35803ad304100403b40df84c0120b1fecfb2d04cac3517fa542a4f9"
     },
     {
       "path": "LICENSE",
@@ -85,9 +130,14 @@
       "sha256": "cf0829f09242f4a2676029e0399972f073f0a91c566d84375b86268cca79fbb3"
     },
     {
+      "path": "README.en.md",
+      "bytes": 4285,
+      "sha256": "3a25cfc8576a344c4a0cb72595583989fb346309595de1e4d8578d0e18c20bc0"
+    },
+    {
       "path": "README.md",
-      "bytes": 16881,
-      "sha256": "6badf3ba0a9e90739c3b1abbaac81ee39bc7ca01f3afa2130dd2230b52f4b7ca"
+      "bytes": 9444,
+      "sha256": "827f1ca188c2a61dbb0bed639c85fd462f71eddae5e1942f167099e95027cb80"
     },
     {
       "path": "scripts/check-resume.mjs",
@@ -186,8 +236,8 @@
     },
     {
       "path": "skills/gpt-engine/rules/safe-source-reading.md",
-      "bytes": 3151,
-      "sha256": "5c92a9411c2291470f338da8e6b344a3b8e85d9bfad330252801cb113ed3ca4a"
+      "bytes": 3187,
+      "sha256": "4bca59fcbcdb620fc129a0f977611a09c1f5ecd202dde73539d92bdf915e43f7"
     },
     {
       "path": "skills/gpt-engine/rules/session-independent-ownership.md",
@@ -206,8 +256,8 @@
     },
     {
       "path": "skills/gpt-engine/SKILL.md",
-      "bytes": 9148,
-      "sha256": "a8bcc1810e000e3aa972354c25428b4dd9cc66de1a93ce6d206f550a66cae415"
+      "bytes": 9147,
+      "sha256": "de09cfecd58f8e8af9ffcc01670948db01a2b955e9c5f937f1de64b8267ac3fb"
     },
     {
       "path": "skills/gpt-engine/steps/step-1-analyze.md",
@@ -286,8 +336,8 @@
     },
     {
       "path": "tests/public.test.mjs",
-      "bytes": 20761,
-      "sha256": "dfda7e2693e4f5da4a08a2ee20c94f8e180bbc0a9e11490915f516a80384cd45"
+      "bytes": 25310,
+      "sha256": "08beb0a19059c36e65642992513a31f7e72b003caf5621b41956fd6eed2e8b11"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",

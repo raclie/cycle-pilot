@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="318" viewBox="0 0 960 318" role="img" aria-labelledby="title desc">
+  <title id="title">比較表を保存した直後に会話が切れたら</title>
+  <desc id="desc">最初のAIが比較表を保存。進捗記録は工程4のまま。別のAIがGitHub上の表と元のメモを照合する。未保存の説明を補い、表と説明を読み直してから進捗を更新して工程5の評価へ進む。</desc>
+  <style>
+    text{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",Meiryo,sans-serif;fill:#102f40}
+    .eyebrow{font:700 15px ui-monospace,Consolas,monospace;letter-spacing:1.5px;fill:#53707b}
+    .head{font-size:23px;font-weight:700}
+    .body{font-size:18px}
+    .code{font:600 17px ui-monospace,Consolas,monospace;fill:#0c594c}
+    .band{font-size:17px;font-weight:600;fill:#e6f9f4}
+    .line{fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <rect width="960" height="318" rx="18" fill="#f1f6f7"/>
+  <path d="M0 252H960V300Q960 318 942 318H18Q0 318 0 300Z" fill="#123545"/>
+  <g transform="translate(32 30)">
+    <text class="eyebrow" y="15">01  /  SAVE</text>
+    <text class="head" y="54">表を保存した直後に中断</text>
+    <rect x="0" y="77" width="250" height="110" rx="10" fill="#fff" stroke="#c6d8df"/>
+    <path class="line" d="M20 95h16l8 8v21H20z M36 95v9h8 M26 112h12 M26 118h9" stroke="#197364"/>
+    <text class="code" x="58" y="116">table.md</text>
+    <path d="M16 138H234" stroke="#d9e3e6"/>
+    <text class="body" x="17" y="167" style="font-size:16px">表は保存済み、説明は未保存</text>
+  </g>
+  <g transform="translate(350 30)">
+    <text class="eyebrow" y="15">02  /  CHECK</text>
+    <text class="head" y="54">次の担当が照合する</text>
+    <rect x="0" y="77" width="250" height="110" rx="10" fill="#fff" stroke="#c6d8df"/>
+    <text class="code" x="18" y="111">STATE.md</text>
+    <rect x="17" y="124" width="216" height="28" fill="#fff0d8" rx="5"/>
+    <text class="code" style="fill:#874314" x="27" y="144">next_step: 4</text>
+    <text class="body" x="17" y="175" style="font-size:16px">表とメモを照合し説明を補う</text>
+  </g>
+  <g transform="translate(666 30)">
+    <text class="eyebrow" y="15">03  /  RESUME</text>
+    <text class="head" y="54">工程5の評価へ進む</text>
+    <rect x="0" y="77" width="262" height="110" rx="10" fill="#def4ec" stroke="#a4d9c7"/>
+    <circle cx="31" cy="109" r="14" fill="#086554"/>
+    <path d="M25 109l4 4 8-9" class="line" stroke="#fff"/>
+    <text class="code" x="57" y="115">next_step: 5</text>
+    <text class="body" x="18" y="148">表と説明を再確認して</text>
+    <text class="body" x="18" y="174">進捗を更新する</text>
+  </g>
+  <path d="M296 162h38m-10-10 10 10-10 10M614 162h38m-10-10 10 10-10 10" class="line" stroke="#337d77"/>
+  <g transform="translate(34 285)">
+    <path d="M8-9h26v20H8z M14-9v-4a7 7 0 0 1 14 0v4" stroke="#95ddc6" class="line"/>
+    <text class="band" x="54" y="6">GitHub の非公開リポジトリ</text>
+    <path d="M319-12v25" stroke="#607d88"/>
+    <text class="band" x="344" y="6">成果物を先に保存し、読み直してから進捗を更新する</text>
+  </g>
+</svg>
