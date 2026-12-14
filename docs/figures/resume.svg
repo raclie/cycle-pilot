@@ -1,50 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="318" viewBox="0 0 960 318" role="img" aria-labelledby="title desc">
-  <title id="title">比較表を保存した直後に会話が切れたら</title>
-  <desc id="desc">最初のAIが比較表を保存。進捗記録は工程4のまま。別のAIがGitHub上の表と元のメモを照合する。未保存の説明を補い、表と説明を読み直してから進捗を更新して工程5の評価へ進む。</desc>
-  <style>
-    text{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",Meiryo,sans-serif;fill:#102f40}
-    .eyebrow{font:700 15px ui-monospace,Consolas,monospace;letter-spacing:1.5px;fill:#53707b}
-    .head{font-size:23px;font-weight:700}
-    .body{font-size:18px}
-    .code{font:600 17px ui-monospace,Consolas,monospace;fill:#0c594c}
-    .band{font-size:17px;font-weight:600;fill:#e6f9f4}
-    .line{fill:none;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
-  </style>
-  <rect width="960" height="318" rx="18" fill="#f1f6f7"/>
-  <path d="M0 252H960V300Q960 318 942 318H18Q0 318 0 300Z" fill="#123545"/>
-  <g transform="translate(32 30)">
-    <text class="eyebrow" y="15">01  /  SAVE</text>
-    <text class="head" y="54">表を保存した直後に中断</text>
-    <rect x="0" y="77" width="250" height="110" rx="10" fill="#fff" stroke="#c6d8df"/>
-    <path class="line" d="M20 95h16l8 8v21H20z M36 95v9h8 M26 112h12 M26 118h9" stroke="#197364"/>
-    <text class="code" x="58" y="116">table.md</text>
-    <path d="M16 138H234" stroke="#d9e3e6"/>
-    <text class="body" x="17" y="167" style="font-size:16px">表は保存済み、説明は未保存</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="386" viewBox="0 0 960 386" role="img" aria-labelledby="title desc" lang="ja">
+  <title id="title">残り1席を2人が見ていたら</title>
+  <desc id="desc">7件の予約から開始。画面を開いたときだけ空きを確かめると9件に。受付時に確認と記録を一緒に行えば、先の1件だけが確定する。</desc>
+  <style>text{font-family:system-ui,"Yu Gothic","Hiragino Sans",Meiryo,sans-serif}</style>
+  <rect width="960" height="386" rx="20" fill="#eff4f4"/>
+  <rect width="960" height="72" rx="20" fill="#163a4b"/>
+  <rect y="40" width="960" height="32" fill="#163a4b"/>
+  <text x="30" y="45" font-size="25" fill="white" font-weight="700" text-anchor="start">残り1席を2人が見ていたら</text>
+  <text x="930" y="44" font-size="20" fill="#adeadc" font-weight="600" text-anchor="end">定員 8 人   /   予約済み 7 人</text>
+  <g transform="translate(24 92)">
+    <rect width="446" height="271" rx="14" fill="white"/>
+    <rect x="20" y="20" width="68" height="31" rx="6" fill="#ffebdf"/>
+    <text x="54" y="42" font-size="18" fill="#a13b17" font-weight="700" text-anchor="middle">v1</text>
+    <text x="103" y="43" font-size="21" fill="#163a4b" font-weight="700" text-anchor="start">表示時だけ空席を確認</text>
+    <text x="23" y="92" font-size="18" fill="#19384b" font-weight="500" text-anchor="start">A が予約する</text>
+    <path d="M264 86h26m-6-6 6 6-6 6" stroke="#638091" stroke-width="2" fill="none"/>
+    <text x="421" y="92" font-size="18" fill="#163a4b" font-weight="700" text-anchor="end">確定</text>
+    <text x="23" y="134" font-size="18" fill="#19384b" font-weight="500" text-anchor="start">B も古い画面から予約する</text>
+    <path d="M264 128h26m-6-6 6 6-6 6" stroke="#638091" stroke-width="2" fill="none"/>
+    <text x="421" y="134" font-size="18" fill="#a13b17" font-weight="700" text-anchor="end">確定</text>
+    <path d="M22 155H424" stroke="#dce7e8"/>
+    <circle cx="41" cy="198" r="12" fill="#78929f"/>
+    <circle cx="73" cy="198" r="12" fill="#78929f"/>
+    <circle cx="105" cy="198" r="12" fill="#78929f"/>
+    <circle cx="137" cy="198" r="12" fill="#78929f"/>
+    <circle cx="169" cy="198" r="12" fill="#78929f"/>
+    <circle cx="201" cy="198" r="12" fill="#78929f"/>
+    <circle cx="233" cy="198" r="12" fill="#78929f"/>
+    <circle cx="265" cy="198" r="12" fill="#008468"/>
+    <text x="265" y="203" font-size="14" fill="white" font-weight="700" text-anchor="middle">A</text>
+    <circle cx="297" cy="198" r="12" fill="#c94c1c"/>
+    <text x="297" y="203" font-size="14" fill="white" font-weight="700" text-anchor="middle">B</text>
+    <text x="421" y="206" font-size="27" fill="#a13b17" font-weight="700" text-anchor="end">9 件</text>
+    <text x="23" y="247" font-size="18" fill="#a13b17" font-weight="650" text-anchor="start">最後の1席を2人に約束してしまう</text>
   </g>
-  <g transform="translate(350 30)">
-    <text class="eyebrow" y="15">02  /  CHECK</text>
-    <text class="head" y="54">次の担当が照合する</text>
-    <rect x="0" y="77" width="250" height="110" rx="10" fill="#fff" stroke="#c6d8df"/>
-    <text class="code" x="18" y="111">STATE.md</text>
-    <rect x="17" y="124" width="216" height="28" fill="#fff0d8" rx="5"/>
-    <text class="code" style="fill:#874314" x="27" y="144">next_step: 4</text>
-    <text class="body" x="17" y="175" style="font-size:16px">表とメモを照合し説明を補う</text>
-  </g>
-  <g transform="translate(666 30)">
-    <text class="eyebrow" y="15">03  /  RESUME</text>
-    <text class="head" y="54">工程5の評価へ進む</text>
-    <rect x="0" y="77" width="262" height="110" rx="10" fill="#def4ec" stroke="#a4d9c7"/>
-    <circle cx="31" cy="109" r="14" fill="#086554"/>
-    <path d="M25 109l4 4 8-9" class="line" stroke="#fff"/>
-    <text class="code" x="57" y="115">next_step: 5</text>
-    <text class="body" x="18" y="148">表と説明を再確認して</text>
-    <text class="body" x="18" y="174">進捗を更新する</text>
-  </g>
-  <path d="M296 162h38m-10-10 10 10-10 10M614 162h38m-10-10 10 10-10 10" class="line" stroke="#337d77"/>
-  <g transform="translate(34 285)">
-    <path d="M8-9h26v20H8z M14-9v-4a7 7 0 0 1 14 0v4" stroke="#95ddc6" class="line"/>
-    <text class="band" x="54" y="6">GitHub の非公開リポジトリ</text>
-    <path d="M319-12v25" stroke="#607d88"/>
-    <text class="band" x="344" y="6">成果物を先に保存し、読み直してから進捗を更新する</text>
+  <g transform="translate(490 92)">
+    <rect width="446" height="271" rx="14" fill="white"/>
+    <rect x="20" y="20" width="68" height="31" rx="6" fill="#dcf6eb"/>
+    <text x="54" y="42" font-size="18" fill="#086853" font-weight="700" text-anchor="middle">v2</text>
+    <text x="103" y="43" font-size="21" fill="#163a4b" font-weight="700" text-anchor="start">受付時に確認と記録を一緒に</text>
+    <text x="23" y="92" font-size="18" fill="#19384b" font-weight="500" text-anchor="start">A が予約する</text>
+    <path d="M264 86h26m-6-6 6 6-6 6" stroke="#638091" stroke-width="2" fill="none"/>
+    <text x="421" y="92" font-size="18" fill="#163a4b" font-weight="700" text-anchor="end">確定</text>
+    <text x="23" y="134" font-size="18" fill="#19384b" font-weight="500" text-anchor="start">B も古い画面から予約する</text>
+    <path d="M264 128h26m-6-6 6 6-6 6" stroke="#638091" stroke-width="2" fill="none"/>
+    <text x="421" y="134" font-size="18" fill="#086853" font-weight="700" text-anchor="end">満席</text>
+    <path d="M22 155H424" stroke="#dce7e8"/>
+    <circle cx="41" cy="198" r="12" fill="#78929f"/>
+    <circle cx="73" cy="198" r="12" fill="#78929f"/>
+    <circle cx="105" cy="198" r="12" fill="#78929f"/>
+    <circle cx="137" cy="198" r="12" fill="#78929f"/>
+    <circle cx="169" cy="198" r="12" fill="#78929f"/>
+    <circle cx="201" cy="198" r="12" fill="#78929f"/>
+    <circle cx="233" cy="198" r="12" fill="#78929f"/>
+    <circle cx="265" cy="198" r="12" fill="#008468"/>
+    <text x="265" y="203" font-size="14" fill="white" font-weight="700" text-anchor="middle">A</text>
+    <text x="421" y="206" font-size="27" fill="#086853" font-weight="700" text-anchor="end">8 件</text>
+    <text x="23" y="247" font-size="18" fill="#086853" font-weight="650" text-anchor="start">先に受け付けた1人だけが確定</text>
   </g>
 </svg>

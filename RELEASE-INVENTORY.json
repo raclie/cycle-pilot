@@ -16,8 +16,8 @@
     },
     {
       "path": ".github/ISSUE_TEMPLATE/report.yml",
-      "bytes": 1962,
-      "sha256": "8e50eac00642162803986bb699663cc2361ff7dffef4bcbe56dba246e094db78"
+      "bytes": 2380,
+      "sha256": "2e904c02e0b4a9a6df8ac6768347dc994e9f042aa9ba2143fb134efa8617227e"
     },
     {
       "path": ".github/pull_request_template.md",
@@ -36,13 +36,13 @@
     },
     {
       "path": "AGENTS.md",
-      "bytes": 3829,
-      "sha256": "5f082d0611202b8d6bcc7fe825e9ae9834a8794c1219b48392a722b051193549"
+      "bytes": 4309,
+      "sha256": "1d85b3a601bffdcb173d56db213e88c51df77191afb3c0e2f4f5dfd99661f822"
     },
     {
       "path": "CONTRIBUTING.md",
-      "bytes": 1692,
-      "sha256": "9f8ed6855d08ed59b63d757bbc980aed2a51270be1e2dbc41821584358eba646"
+      "bytes": 1958,
+      "sha256": "77123ec7edfea8650483e79829ff008e82f3fcbc2a493d5f08e20936c03df9e6"
     },
     {
       "path": "cycle-observations/registry.md",
@@ -51,13 +51,13 @@
     },
     {
       "path": "docs/architecture/diagrams.md",
-      "bytes": 2276,
-      "sha256": "8f41a892eb860ab29100aa8a0bf1f4b13bf89cc3f1c93f13d33afe1600b1f903"
+      "bytes": 2489,
+      "sha256": "c638e6f39fad84bad7e05885d7d0443bf4a872a15cb538100d576bb71378899e"
     },
     {
       "path": "docs/architecture/README.md",
-      "bytes": 662,
-      "sha256": "94f2aaad71af6a94f3eae3aa33a5d880cb0b654f5701c84a01483994463f042c"
+      "bytes": 807,
+      "sha256": "7e46c07f5b6007a2fcc96355d073a4d90a04926c32ef93f917683fa9aec8dff6"
     },
     {
       "path": "docs/architecture/stage-boundary.md",
@@ -71,13 +71,18 @@
     },
     {
       "path": "docs/evaluation.md",
-      "bytes": 7552,
-      "sha256": "fa443c2cf74faca54690e2d0c9aa8b7ea412d33d984693986964633b78dab55e"
+      "bytes": 7830,
+      "sha256": "8e99694bd8c93c7890e3a4b4e985dea442affdff51d8386cd4595fccc83bc2f6"
+    },
+    {
+      "path": "docs/figures/resume.en.svg",
+      "bytes": 4702,
+      "sha256": "5566a132137c53018f9db47a3991a9870d81ed29c1909c301c18f1c3f77178f2"
     },
     {
       "path": "docs/figures/resume.svg",
-      "bytes": 3266,
-      "sha256": "c9a2802cad84b44af483135a6b5b3dc5eb7724f6be49b09f1142b3c1ed16f975"
+      "bytes": 4839,
+      "sha256": "8492b7bf4c69f92929202c3e0740877b76a6589a7b1a08e379111321fff42b77"
     },
     {
       "path": "docs/glossary.md",
@@ -85,34 +90,84 @@
       "sha256": "c69a3cba31fb8b53c20bd73584c7e243312935c2da9013a162848471fa0e38d0"
     },
     {
+      "path": "docs/operations.en.md",
+      "bytes": 5032,
+      "sha256": "f86a77677e3009364f3ce82e46fdeb8113816fbe0f092045f7e5d3edeef0e4cd"
+    },
+    {
+      "path": "docs/quickstart.en.md",
+      "bytes": 6748,
+      "sha256": "f5b797835a551a484c37e6673b75c38c9290cfa92020e29fa05ad82882db7658"
+    },
+    {
       "path": "docs/quickstart.md",
-      "bytes": 7834,
-      "sha256": "dd0a2cb873636298055cdcf0ce40931ef7b05f52f8d9926b3bb8d2281c999c84"
+      "bytes": 9047,
+      "sha256": "7fede7478e11732ac2979b2c7f91cd8ce1b5093ef2c9bc0b06a53d871808f928"
+    },
+    {
+      "path": "docs/resume.en.md",
+      "bytes": 3601,
+      "sha256": "dd1d3da83bc313c0fe49ae630edbf4dd2be85adae2a77913f5ce562ffdf0be9e"
     },
     {
       "path": "docs/resume.md",
-      "bytes": 5547,
-      "sha256": "e6a9e7a51ef351c9f74a82d18f3da4406e484c6f5aea0f43f82658725fb040df"
+      "bytes": 5965,
+      "sha256": "ac3a49615e18f34d804f026b4eccdbe6726ba79da57b5ed801519bc4a11340de"
+    },
+    {
+      "path": "docs/starter.en.md",
+      "bytes": 2304,
+      "sha256": "8813cdb81b86e454c00d62c9ce978eecfad40ef7394f1ef155eb679a2cbd85a7"
+    },
+    {
+      "path": "docs/verification.en.md",
+      "bytes": 3902,
+      "sha256": "11ea66346f6a6d8c45aafc04c78265af7a28e1c69351c1cd97129ca8aaac06b7"
     },
     {
       "path": "docs/verification.md",
-      "bytes": 5798,
-      "sha256": "abc8bd1681c7734c383307fd186ce2b20961669f06972e55dde7d3deb9debaf7"
+      "bytes": 7798,
+      "sha256": "4a59291fec39d22111413a0e517875cb89868463f3e3915141a7974c94ac6e0e"
     },
     {
       "path": "examples/handoff.md",
-      "bytes": 3840,
-      "sha256": "c863413a7fe73f5376681bedbcd7c2cf66d0781b10923c70bf154cbc59d06ec8"
+      "bytes": 3884,
+      "sha256": "a84850d69917b0717059290f731b33a3297642b0e85524e5fe56571fd424505d"
     },
     {
       "path": "examples/manual-cycle.md",
-      "bytes": 5162,
-      "sha256": "447a6a02b76aa30e1eb75a68fd495fa7334e6b18ea319f0c75b63b6b63a5722e"
+      "bytes": 6629,
+      "sha256": "8ee370702f8173892649413259dae8484e968191f7b811a80e966c74a478628e"
+    },
+    {
+      "path": "examples/requests.en.md",
+      "bytes": 2200,
+      "sha256": "74d2a90a69aa7b2136a68440d90ade2a4984e449d9ca938257df1bb507c67d19"
     },
     {
       "path": "examples/requests.md",
-      "bytes": 3183,
-      "sha256": "68fd96f1c35803ad304100403b40df84c0120b1fecfb2d04cac3517fa542a4f9"
+      "bytes": 3851,
+      "sha256": "d6d13900f64b4127365995add768545db4a1ad82143b41160b8ff0f31fbe6310"
+    },
+    {
+      "path": "examples/workshop/brief.en.md",
+      "bytes": 1944,
+      "sha256": "3616c67b6f99dd8fb89df335f78e80a76a7ffcd71a183d69a381bcb20967423a"
+    },
+    {
+      "path": "examples/workshop/brief.md",
+      "bytes": 2408,
+      "sha256": "7d26de53084d3f36c6f0cd922ff8131d3cebbe74b60595f78ca86e025dc4dcf4"
+    },
+    {
+      "path": "examples/workshop/README.md",
+      "bytes": 8005,
+      "sha256": "13ecb19929d58d133ab1c5b1b8fc6c2b623ad23d5804b63c0260feeda51bdf0d"
+    },
+    {
+      "path": "examples/workshop/walkthrough.en.md",
+      "bytes": 5576,
+      "sha256": "cfe86b343093b272ca1dc4cd9802b2cdb9b9781d65ad6459dec5b277ba4fd6cc"
     },
     {
       "path": "LICENSE",
@@ -131,13 +186,13 @@
     },
     {
       "path": "README.en.md",
-      "bytes": 4285,
-      "sha256": "3a25cfc8576a344c4a0cb72595583989fb346309595de1e4d8578d0e18c20bc0"
+      "bytes": 4834,
+      "sha256": "21d0e811b7809ee536cd59fd79e9cf17ee9759c965340bb15af5cc6e522e1ecb"
     },
     {
       "path": "README.md",
-      "bytes": 9444,
-      "sha256": "827f1ca188c2a61dbb0bed639c85fd462f71eddae5e1942f167099e95027cb80"
+      "bytes": 10659,
+      "sha256": "79b5edb04beba2c21380d348a8db2cd0cbba518175daffde9598847d33bf4936"
     },
     {
       "path": "scripts/check-resume.mjs",
@@ -156,8 +211,8 @@
     },
     {
       "path": "SECURITY.md",
-      "bytes": 1153,
-      "sha256": "deaad5910d553c58b3566b93659b3851829805bee47c3578cd1f0056f2ec5264"
+      "bytes": 1579,
+      "sha256": "af967d0d7ae3218f355264e322ca1fe9bc1e109a44ba5cefc42515f20ad4d001"
     },
     {
       "path": "skills/gpt-engine/evals/cycle-delivery-cases.json",
@@ -251,13 +306,13 @@
     },
     {
       "path": "skills/gpt-engine/rules/stage-boundary.md",
-      "bytes": 6936,
-      "sha256": "fe451ae90f0ce7e729666fc1b3808f309ae2f775e0833ceb8b7b94800ef38908"
+      "bytes": 7189,
+      "sha256": "baebccbc26b4d8d38735edcb1f1c52014d1a00ef9a1b4fc35f79806adaf1a1f2"
     },
     {
       "path": "skills/gpt-engine/SKILL.md",
-      "bytes": 9147,
-      "sha256": "de09cfecd58f8e8af9ffcc01670948db01a2b955e9c5f937f1de64b8267ac3fb"
+      "bytes": 9419,
+      "sha256": "23f154d6cf2583059e9ba38aa44b965086a274a4f3c38a19ebe4c872ca03c12a"
     },
     {
       "path": "skills/gpt-engine/steps/step-1-analyze.md",
@@ -301,8 +356,8 @@
     },
     {
       "path": "skills/session-repository/SKILL.md",
-      "bytes": 1679,
-      "sha256": "358f85b7b77574bd9478d4ff42a120d9c229f70130ebd0f125e10d70f2436806"
+      "bytes": 1762,
+      "sha256": "3cae09f0e90c82eb1c1f5b7cd1e80a5176713277ec7b68b5a8fe45f48644f7a9"
     },
     {
       "path": "templates/01-analysis.md",
@@ -336,8 +391,8 @@
     },
     {
       "path": "tests/public.test.mjs",
-      "bytes": 25310,
-      "sha256": "08beb0a19059c36e65642992513a31f7e72b003caf5621b41956fd6eed2e8b11"
+      "bytes": 29474,
+      "sha256": "a7a302ea5b219f5fcbe43b82f44a819c3b8553cb50c322eea811edf20d8cbc81"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",

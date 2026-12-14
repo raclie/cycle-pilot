@@ -13,10 +13,10 @@
 ## 採用の流れ
 1. Issueを読み、再現や妥当性を確認します。
 2. 採用する場合は、開発元で取り込み、試験と自己検査（`npm test`）を通します。
-3. 次の版として、このrepositoryを再生成します。Issueに、取り込んだ版を書きます。
+3. 配布物を再生成し、反映したコミットをIssueでお知らせします。
 
 返信や採用の時期は、お約束できません。
 
 ---
 
-This repository is a generated distribution. Pull requests cannot be merged; please open an issue instead. Accepted changes are applied upstream and published in the next generated version. Do not post credentials or personal data in issues. By submitting a suggestion, you agree to license it under the same MIT License; only submit content you have the right to share.
+This repository is a generated distribution. Pull requests cannot be merged. Please use the [issue form](https://github.com/raclie/cycle-pilot/issues/new/choose) for suggestions or reports. Include the location, steps to reproduce and the version from `PUBLICATION.json` if known. Accepted changes are applied upstream and published in the next generated version. Never post credentials, personal data or real business records. Report sensitive findings [privately](https://github.com/raclie/cycle-pilot/security/advisories/new). By submitting a suggestion, you agree to license it under the same MIT License. Only submit content you have the right to share.

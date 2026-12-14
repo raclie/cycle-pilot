@@ -279,7 +279,7 @@ test('quickstart commands initialize the documented Mission and leave it awaitin
  try{
   const target='workspaces/Example/missions/FirstMission';
   const commands=['npm test',...['init-example','check-resume'].map(name=>'node scripts/'+name+'.mjs --target '+target)];
-  for(const name of ['docs/quickstart.md','README.en.md']){
+  for(const name of ['docs/quickstart.md','README.en.md','docs/quickstart.en.md']){
    const guide=await readGuide(name);
    assert.deepEqual(guide.split('```sh\n')[1].split('\n```')[0].split('\n'),commands);
   }
@@ -342,6 +342,65 @@ test('entry points identify both skills, eight steps and an embedded static hand
  const image='docs/figures/resume.svg';
  assert.ok(home.includes(']('+image+')'));
  const svg=await readGuide(image);
+ assert.match(svg,/<title[^>]*>[^<]+<\/title>/);assert.match(svg,/<desc[^>]*>[^<]+<\/desc>/);
+ assert.doesNotMatch(svg,/<(?:script|foreignObject|image|use)\b|\bhref\s*=|\bon\w+\s*=|url\s*\(|@import/i);
+});
+
+test('the English starter preserves initialized context, state fields and ownership',()=>resumeFixture(async({cwd,check})=>{
+ const starter=await readGuide('docs/starter.en.md');
+ const guide=await readGuide('docs/quickstart.en.md');
+ const files=new Map([...starter.matchAll(/^## (\w+\.md)\n\n```text\n([\s\S]*?)\n```/gm)].map(m=>[m[1],m[2]+'\n']));
+ assert.deepEqual([...files.keys()].sort(),['BACKLOG.md','CONTEXT.md','SKILLS.md','STATE.md']);
+ const target='workspaces/Example/missions/FirstMission',dir=path.join(cwd,target);
+ const {NODE_TEST_CONTEXT,...env}=process.env;
+ execFileSync(process.execPath,[path.join(root,'scripts/init-example.mjs'),'--target',target],{cwd,env});
+ const read=name=>fs.readFile(path.join(dir,name),'utf8');
+ const fields=s=>s.split('\n').filter(line=>/^- [a-z_]+: /.test(line));
+ for(const name of ['CONTEXT.md','STATE.md'])assert.deepEqual(fields(files.get(name)),fields(await read(name)));
+ const mission=guide.split('```text\n')[1].split('\n```')[0];
+ for(const tag of ['## Execution Stage\npreconstruction','## Scope Revision\n1']){
+  assert.ok((await read('MISSION.md')).includes(tag));assert.ok(mission.includes(tag));
+ }
+ for(const heading of ['## Purpose','## Acceptance criteria','## Permissions'])assert.ok(mission.includes(heading));
+ for(const skill of ['gpt-engine','session-repository'])assert.ok(files.get('SKILLS.md').includes('skills/'+skill+'/SKILL.md'));
+ for(const [name,body]of files)await fs.writeFile(path.join(dir,name),body);
+ await fs.writeFile(path.join(dir,'MISSION.md'),mission+'\n');
+ assert.equal(JSON.parse(await read('SESSION_OWNER.json')).ownerSessionId,null);
+ assert.deepEqual(check(0,'--target',target),{exitCode:0,current_cycle:'0001',last_completed_step:0,next_step:1,mode:'not_started',awaiting_definition:true});
+}));
+
+test('workshop records distinguish a closed third cycle from an interrupted fourth cycle',()=>resumeFixture(async({dir,file,check})=>{
+ const excerpt=async name=>(await readGuide(name)).split('```text\n')[1].split('\n```')[0]+'\n';
+ const closed=await excerpt('examples/workshop/brief.md');
+ assert.equal(closed,await excerpt('examples/workshop/brief.en.md'));
+ await fs.writeFile(file,closed);
+ assert.deepEqual(check(0),{exitCode:0,current_cycle:'0003',last_completed_step:8,next_step:1,mode:'completed',awaiting_definition:false});
+ const current=await excerpt('examples/workshop/README.md');
+ await fs.writeFile(file,current);
+ const location=check(0);
+ assert.equal(location.mode,'in_progress');assert.equal(location.next_step,4);assert.equal(location.current_cycle,'0004');
+ const out=path.join(dir,'cycles','0004','04-output');
+ await fs.mkdir(out,{recursive:true});
+ const trace=(await readGuide('examples/workshop/README.md')).split('\n').filter(x=>/^\| [123] \|/.test(x)).join('\n');
+ assert.match(trace,/9件/);
+ await fs.writeFile(path.join(out,'trace.md'),trace);
+ assert.deepEqual(check(1).evidence,{cycle:'0004',step:4,issue:'saved_step'});
+ assert.equal(await fs.readFile(file,'utf8'),current);
+ await fs.writeFile(file,closed);
+ assert.deepEqual(check(1).evidence,{cycle:'0004',step:4,issue:'later_cycle'});
+}));
+
+test('both workshop guides retain the four design tests and a complete English reading path',async()=>{
+ for(const name of ['examples/workshop/README.md','examples/workshop/walkthrough.en.md']){
+  const guide=await readGuide(name);
+  const rows=[...guide.matchAll(/^\| ([A-D]) \| (\d) \| [^|\n]+ \| (\d)[^|\n]+ \|$/gm)];
+  assert.deepEqual(rows.map(m=>m.slice(1)),[['A','7','8'],['B','8','8'],['C','7','8'],['D','7','8']]);
+ }
+ const english=await readGuide('README.en.md');
+ for(const entry of ['docs/quickstart.en.md','docs/resume.en.md','docs/verification.en.md','docs/operations.en.md','examples/workshop/walkthrough.en.md','examples/workshop/brief.en.md','docs/figures/resume.en.svg']){
+  assert.ok(english.includes(']('+entry+')'),entry);
+ }
+ const svg=await readGuide('docs/figures/resume.en.svg');
  assert.match(svg,/<title[^>]*>[^<]+<\/title>/);assert.match(svg,/<desc[^>]*>[^<]+<\/desc>/);
  assert.doesNotMatch(svg,/<(?:script|foreignObject|image|use)\b|\bhref\s*=|\bon\w+\s*=|url\s*\(|@import/i);
 });

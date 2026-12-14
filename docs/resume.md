@@ -1,5 +1,7 @@
 # 中断した作業を再開する
 
+[English](resume.en.md)　·　[設計例の4周目を読む](../examples/workshop/README.md)
+
 利用者から停止を指示されている間は、照合や保存も含めて停止の範囲を守ります。再開の依頼を受けたら、GitHubの最新の記録を取得します。前の担当が停止していること、未保存の変更、今回の書き込み権限を確認してください。会話IDだけでは担当を判断できません。
 
 ## まず、読み取りだけで現在地を調べる
@@ -22,6 +24,8 @@ node scripts/check-resume.mjs --target workspaces/Example/missions/FirstMission
 
 ## 照合するのは次の工程と直前の成果物
 
+陶芸教室の4周目であれば、工程3の指示、工程4の操作記録 `04-output/trace.md` と説明文書 `04-output/README.md` を突き合わせます。下の表では、[短い練習](../examples/handoff.md) の比較表を例にしています。
+
 | GitHubの最新の記録 | 何を確認するか |
 |---|---|
 | 工程4の予定だが、すでに表がある | 工程3の指示と突き合わせ、説明文書も読み直す。表を作り直さず、不足分だけを扱う |
@@ -36,7 +40,7 @@ node scripts/check-resume.mjs --target workspaces/Example/missions/FirstMission
 
 ## 旧版から更新する
 
-1. 作業を止めて、現在の記録と独自の変更を保存します。新しい配布物は別のフォルダに取得し、そこで `npm test` を実行します。
+1. 担当と保存状況を照合し、許可された範囲で現在の記録と独自の変更を保全して、作業を止めます。新しい配布物は別のフォルダに取得し、そこで `npm test` を実行します。
 2. 旧版と新版の `RELEASE-INVENTORY.json` を比べ、変わった手順とスクリプトの差分を確認して取り込みます。配布物の試験も更新する場合は、旧 `tests/public-preview.test.mjs` が `tests/public.test.mjs` に改名されたことに注意してください。自分で編集した `AGENTS.md` と `ACTIVE_CONTEXT.md`、`workspaces/` の内容は保持します。
 3. 既存のMissionに初期化コマンドを再実行する必要はありません。`SKILLS.md` や引継ぎ欄がない旧形式でも、上の再開チェックを使えます。
 

@@ -41,6 +41,9 @@ circuit_status=openならEmergency Step 7。
 通常の1周は「20〜40分程度のまとまった作業を投じれば、どの未達を解消し、何を使える状態にできるか」から成果を設計する。時間は成果候補の実行可能性を考える補助であり、達成目標・最低作業量・終了条件ではない。便益と前後の差、必要な調査・修正・検証・受渡しを先に決め、所要時間だけで作業を追加・分割・打切りしない。
 
 ## Repository language
+
+For English output, see [the operating guide](../../docs/operations.en.md). When the user requests English, write new prose in English, including decisions, evaluation, state notes and handoffs. Keep machine-readable fields, paths, permissions and prior records intact.
+
 - GitHub正本へ新規作成・更新する、人が読むことを主目的とした成果物・STATE・BACKLOG・cycle記録・設計文書・提案文書は、原則として日本語で記述する。
 - コード、コマンド、path、schema key、識別子、製品・API等の固有名、外部仕様の正式表記、正確性のため必要な引用は英語のまま保持してよい。
 - 技術用語の英語併記は許容するが、説明本文を不必要に英語化しない。

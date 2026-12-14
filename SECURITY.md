@@ -14,4 +14,8 @@
 
 ---
 
-Please report security issues privately through the "Report a vulnerability" button on the Security tab. Do not open a public issue.
+## Reporting in English
+
+Use [Report a vulnerability](https://github.com/raclie/cycle-pilot/security/advisories/new) to report sensitive material or instructions that led to unintended writes or publication. Never share the credential itself or describe the incident in a public issue.
+
+If the private reporting button is unavailable, use the [issue form](https://github.com/raclie/cycle-pilot/issues/new/choose) only to request a contact method. Enter just `security contact` as the summary and complete the required confirmations. Keep all details private.

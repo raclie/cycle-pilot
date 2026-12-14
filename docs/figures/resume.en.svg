@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="386" viewBox="0 0 960 386" role="img" aria-labelledby="title desc" lang="en">
+  <title id="title">Two customers see the last seat</title>
+  <desc id="desc">Start with seven bookings. Checking only at page load allows nine. Checking and recording together on submission limits bookings to eight.</desc>
+  <style>text{font-family:system-ui,"Yu Gothic","Hiragino Sans",Meiryo,sans-serif}</style>
+  <rect width="960" height="386" rx="20" fill="#eff4f4"/>
+  <rect width="960" height="72" rx="20" fill="#163a4b"/>
+  <rect y="40" width="960" height="32" fill="#163a4b"/>
+  <text x="30" y="45" font-size="25" fill="white" font-weight="700" text-anchor="start">Two customers see the last seat</text>
+  <text x="930" y="44" font-size="20" fill="#adeadc" font-weight="600" text-anchor="end">8 seats   /   7 already booked</text>
+  <g transform="translate(24 92)">
+    <rect width="446" height="271" rx="14" fill="white"/>
+    <rect x="20" y="20" width="68" height="31" rx="6" fill="#ffebdf"/>
+    <text x="54" y="42" font-size="18" fill="#a13b17" font-weight="700" text-anchor="middle">v1</text>
+    <text x="103" y="43" font-size="21" fill="#163a4b" font-weight="700" text-anchor="start">Check only at page load</text>
+    <text x="23" y="92" font-size="18" fill="#19384b" font-weight="500" text-anchor="start">A submits</text>
+    <path d="M264 86h26m-6-6 6 6-6 6" stroke="#638091" stroke-width="2" fill="none"/>
+    <text x="421" y="92" font-size="18" fill="#163a4b" font-weight="700" text-anchor="end">Confirmed</text>
+    <text x="23" y="134" font-size="18" fill="#19384b" font-weight="500" text-anchor="start">B uses the older page</text>
+    <path d="M264 128h26m-6-6 6 6-6 6" stroke="#638091" stroke-width="2" fill="none"/>
+    <text x="421" y="134" font-size="18" fill="#a13b17" font-weight="700" text-anchor="end">Confirmed</text>
+    <path d="M22 155H424" stroke="#dce7e8"/>
+    <circle cx="41" cy="198" r="12" fill="#78929f"/>
+    <circle cx="73" cy="198" r="12" fill="#78929f"/>
+    <circle cx="105" cy="198" r="12" fill="#78929f"/>
+    <circle cx="137" cy="198" r="12" fill="#78929f"/>
+    <circle cx="169" cy="198" r="12" fill="#78929f"/>
+    <circle cx="201" cy="198" r="12" fill="#78929f"/>
+    <circle cx="233" cy="198" r="12" fill="#78929f"/>
+    <circle cx="265" cy="198" r="12" fill="#008468"/>
+    <text x="265" y="203" font-size="14" fill="white" font-weight="700" text-anchor="middle">A</text>
+    <circle cx="297" cy="198" r="12" fill="#c94c1c"/>
+    <text x="297" y="203" font-size="14" fill="white" font-weight="700" text-anchor="middle">B</text>
+    <text x="421" y="206" font-size="27" fill="#a13b17" font-weight="700" text-anchor="end">9 / 8</text>
+    <text x="23" y="247" font-size="18" fill="#a13b17" font-weight="650" text-anchor="start">Two promises for the same seat</text>
+  </g>
+  <g transform="translate(490 92)">
+    <rect width="446" height="271" rx="14" fill="white"/>
+    <rect x="20" y="20" width="68" height="31" rx="6" fill="#dcf6eb"/>
+    <text x="54" y="42" font-size="18" fill="#086853" font-weight="700" text-anchor="middle">v2</text>
+    <text x="103" y="43" font-size="21" fill="#163a4b" font-weight="700" text-anchor="start">Check and book together</text>
+    <text x="23" y="92" font-size="18" fill="#19384b" font-weight="500" text-anchor="start">A submits</text>
+    <path d="M264 86h26m-6-6 6 6-6 6" stroke="#638091" stroke-width="2" fill="none"/>
+    <text x="421" y="92" font-size="18" fill="#163a4b" font-weight="700" text-anchor="end">Confirmed</text>
+    <text x="23" y="134" font-size="18" fill="#19384b" font-weight="500" text-anchor="start">B uses the older page</text>
+    <path d="M264 128h26m-6-6 6 6-6 6" stroke="#638091" stroke-width="2" fill="none"/>
+    <text x="421" y="134" font-size="18" fill="#086853" font-weight="700" text-anchor="end">Full</text>
+    <path d="M22 155H424" stroke="#dce7e8"/>
+    <circle cx="41" cy="198" r="12" fill="#78929f"/>
+    <circle cx="73" cy="198" r="12" fill="#78929f"/>
+    <circle cx="105" cy="198" r="12" fill="#78929f"/>
+    <circle cx="137" cy="198" r="12" fill="#78929f"/>
+    <circle cx="169" cy="198" r="12" fill="#78929f"/>
+    <circle cx="201" cy="198" r="12" fill="#78929f"/>
+    <circle cx="233" cy="198" r="12" fill="#78929f"/>
+    <circle cx="265" cy="198" r="12" fill="#008468"/>
+    <text x="265" y="203" font-size="14" fill="white" font-weight="700" text-anchor="middle">A</text>
+    <text x="421" y="206" font-size="27" fill="#086853" font-weight="700" text-anchor="end">8 / 8</text>
+    <text x="23" y="247" font-size="18" fill="#086853" font-weight="650" text-anchor="start">Only the first booking succeeds</text>
+  </g>
+</svg>
